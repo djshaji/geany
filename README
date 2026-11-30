@@ -32,22 +32,26 @@ The basic features of Geany are:
 - embedded terminal emulation
 - extensibility through plugins
 
-OpenAI word completion
+OpenAI text completion
 ----------------------
-Geany builds the optional OpenAI Word Completion plugin when the libcurl
+Geany builds the optional OpenAI Text Completion plugin when the libcurl
 and JSON-GLib development packages are available. On Debian or Ubuntu,
 install ``libcurl4-openssl-dev`` and ``libjson-glib-dev`` before building Geany.
 
 Set ``OPENAI_API_KEY`` in the environment used to launch Geany, then enable
-**OpenAI Word Completion** in **Tools > Plugin Manager**. Type part of a word
-and press **Ctrl+Alt+Space**, or use **Tools > Complete Word with OpenAI**.
-Accept the suggested word with Enter or dismiss it with Escape. Change the
-shortcut in **Edit > Preferences > Keybindings**.
+**OpenAI Text Completion** in **Tools > Plugin Manager**. Place the caret
+where you want a continuation and press **Ctrl+Alt+Space**, or use
+**Tools > Complete Text with OpenAI**. The preview preserves line breaks
+and wraps long lines to fit the editor. Repeat the command to insert the
+suggestion with its original line breaks or press Escape to
+dismiss it. Change the shortcut in **Edit > Preferences > Keybindings**.
 
-Open **Tools > Plugin Manager > OpenAI Word Completion > Preferences** to
-set a model, a full OpenAI-compatible Chat Completions URL, or a context
-window in tokens. Custom endpoints use ``GEANY_COMPLETION_API_KEY`` if set.
-Use HTTPS for remote endpoints or HTTP for a loopback server. The default
+Open **Tools > Plugin Manager > OpenAI Text Completion > Preferences** to
+set a model, an OpenAI-compatible server or Chat Completions URL, or a
+context window in tokens. For example, enter ``http://localhost:11434`` or
+``http://localhost:11434/v1/chat/completions``. Custom endpoints use ``GEANY_COMPLETION_API_KEY`` if set.
+Custom endpoints accept HTTP and HTTPS. HTTP sends document context and
+any custom API key in plaintext. The default
 OpenAI model is ``gpt-4.1-mini``. Leave the model field empty to use the
 ``OPENAI_COMPLETION_MODEL`` environment variable or the default model.
 
@@ -58,6 +62,10 @@ published context window for known OpenAI models and falls back to
 deployment to override this value. Since tokenization varies by model,
 Geany retries with a shorter suffix if the endpoint rejects the context
 as too long.
+
+Set **Sentence limit** to send only the most recent sentences before the
+caret, including a sentence still being typed. Leave it at 0 to use the
+normal token budget without a sentence limit.
 
 Automatic completion is off by default. To enable it, check **Request
 completion automatically after typing pauses**. The default pause is
