@@ -32,6 +32,24 @@ The basic features of Geany are:
 - embedded terminal emulation
 - extensibility through plugins
 
+OpenAI word completion
+----------------------
+Geany builds the optional OpenAI Word Completion plugin when the libcurl
+and JSON-GLib development packages are available. On Debian or Ubuntu,
+install ``libcurl4-openssl-dev`` and ``libjson-glib-dev`` before building Geany.
+
+Set ``OPENAI_API_KEY`` in the environment used to launch Geany, then enable
+**OpenAI Word Completion** in **Tools > Plugin Manager**. Type part of a word
+and press **Ctrl+Alt+Space**, or use **Tools > Complete Word with OpenAI**.
+Accept the suggested word with Enter or dismiss it with Escape. Change the
+shortcut in **Edit > Preferences > Keybindings**.
+
+Each explicit request sends up to 2,048 bytes of text immediately before
+the caret to the OpenAI API, including the partial word. The default
+model is ``gpt-4.1-mini``. To use another Chat Completions model, set
+``OPENAI_COMPLETION_MODEL`` before starting Geany.
+
+
 
 Installation from distribution packages
 ---------------------------------------
