@@ -44,11 +44,26 @@ and press **Ctrl+Alt+Space**, or use **Tools > Complete Word with OpenAI**.
 Accept the suggested word with Enter or dismiss it with Escape. Change the
 shortcut in **Edit > Preferences > Keybindings**.
 
-Each explicit request sends up to 2,048 bytes of text immediately before
-the caret to the OpenAI API, including the partial word. The default
-model is ``gpt-4.1-mini``. To use another Chat Completions model, set
-``OPENAI_COMPLETION_MODEL`` before starting Geany.
+Open **Tools > Plugin Manager > OpenAI Word Completion > Preferences** to
+set a model, a full OpenAI-compatible Chat Completions URL, or a context
+window in tokens. Custom endpoints use ``GEANY_COMPLETION_API_KEY`` if set.
+Use HTTPS for remote endpoints or HTTP for a loopback server. The default
+OpenAI model is ``gpt-4.1-mini``. Leave the model field empty to use the
+``OPENAI_COMPLETION_MODEL`` environment variable or the default model.
 
+Geany sends the longest recent text it can fit within an estimated model
+budget, reserving space for the instruction and completion. It uses the
+published context window for known OpenAI models and falls back to
+8,192 tokens for other models. Set the exact context window for your
+deployment to override this value. Since tokenization varies by model,
+Geany retries with a shorter suffix if the endpoint rejects the context
+as too long.
+
+Automatic completion is off by default. To enable it, check **Request
+completion automatically after typing pauses**. The default pause is
+three seconds. Further typing resets the timer and cancels any pending
+request. Automatic mode sends document text to the selected endpoint
+after each qualifying typing pause.
 
 
 Installation from distribution packages
