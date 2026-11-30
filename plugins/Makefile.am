@@ -30,6 +30,10 @@ plugin_LTLIBRARIES = \
 	filebrowser.la \
 	splitwindow.la
 
+if OPENAI_COMPLETION
+plugin_LTLIBRARIES += openaicompletion.la
+endif
+
 # Plugins not to be installed
 noinst_LTLIBRARIES = \
 	demoplugin.la  \
@@ -45,6 +49,10 @@ export_la_SOURCES        = export.c
 saveactions_la_SOURCES   = saveactions.c
 filebrowser_la_SOURCES   = filebrowser.c
 splitwindow_la_SOURCES   = splitwindow.c
+openaicompletion_la_SOURCES = openaicompletion.c
+openaicompletion_la_CFLAGS = $(OPENAI_COMPLETION_CFLAGS)
+openaicompletion_la_LIBADD = $(top_builddir)/src/libgeany.la $(GTK_LIBS) $(OPENAI_COMPLETION_LIBS)
+openaicompletion_la_LDFLAGS = -module -avoid-version -no-undefined
 
 demoplugin_la_CFLAGS    = -DG_LOG_DOMAIN=\""Demoplugin"\"
 demopluginext_la_CFLAGS = -DG_LOG_DOMAIN=\""Demopluginext"\"

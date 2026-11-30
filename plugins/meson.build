@@ -18,9 +18,19 @@ if (host_machine.system() == 'darwin')
 	plugin_suffix = 'so'  # use "so" instead of "dylib" so Geany finds plugins correctly
 endif
 
+curl = dependency('libcurl', version: '>= 7.32.0', required: false)
+json_glib = dependency('json-glib-1.0', required: false)
+if curl.found() and json_glib.found()
+	plugins += ['OpenAICompletion']
+endif
+
 foreach plugin : plugins
 	id = plugin.to_lower()
 	skip_install = id.startswith('demo')
+	plugin_deps = [deps, dep_libgeany]
+	if id == 'openaicompletion'
+		plugin_deps += [curl, json_glib]
+	endif
 	shared_module(id,
 		id + '.c',
 		name_prefix: '', # "lib" seems to be the default prefix
@@ -28,7 +38,7 @@ foreach plugin : plugins
 		link_with: libgeany,
 		include_directories: plugin_inc,
 		c_args: [def_cflags, '-DG_LOG_DOMAIN="'+plugin+'"'],
-		dependencies: [deps, dep_libgeany],
+		dependencies: plugin_deps,
 		install_dir: join_paths(prefix, get_option('libdir'), 'geany'),
 		install: not skip_install
 	)
