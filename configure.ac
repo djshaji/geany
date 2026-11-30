@@ -108,6 +108,9 @@ GEANY_CHECK_BINRELOC
 AC_DEFINE([HAVE_REGCOMP], [1], [Should always be 1, required for CTags.])
 # Plugins support
 GEANY_CHECK_PLUGINS
+PKG_CHECK_MODULES([OPENAI_COMPLETION], [libcurl >= 7.32.0 json-glib-1.0],
+	[have_openai_completion=yes], [have_openai_completion=no])
+AM_CONDITIONAL([OPENAI_COMPLETION], [test "x$have_openai_completion" = xyes])
 # check for mingw specific settings
 GEANY_CHECK_MINGW
 
